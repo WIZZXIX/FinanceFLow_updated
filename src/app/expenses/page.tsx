@@ -1,4 +1,3 @@
-
 'use client';
 import {
   ArrowUpCircle,
@@ -14,6 +13,7 @@ import {
   Settings,
 } from 'lucide-react';
 import Link from 'next/link';
+import { useMemo } from 'react';
 import { AddTransactionForm } from '@/components/add-transaction-form';
 import { ExpenseBreakdownChart } from '@/components/expense-breakdown-chart';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -43,19 +43,30 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from '@/components/ui/sidebar';
+import { useTransactions } from '@/context/transaction-context';
 
-
-const expenseData = [
-  { name: 'Groceries', value: 80 },
-  { name: 'Transportation', value: 125 },
-  { name: 'Dining', value: 60 },
-  { name: 'Entertainment', value: 20 },
-  { name: 'Utilities', value: 95 },
-  { name: 'Shopping', value: 25 },
-  { name: 'Healthcare', value: 22 },
-];
 
 export default function ExpensesPage() {
+  const { transactions } = useTransactions();
+
+  const expenseData = useMemo(() => {
+    const expenseByCategory: { [key: string]: number } = {};
+    transactions
+      .filter((t) => t.type === 'Expense')
+      .forEach((t) => {
+        if (expenseByCategory[t.category]) {
+          expenseByCategory[t.category] += t.amount;
+        } else {
+          expenseByCategory[t.category] = t.amount;
+        }
+      });
+    return Object.entries(expenseByCategory).map(([name, value]) => ({
+      name,
+      value,
+    }));
+  }, [transactions]);
+
+
   return (
     <SidebarProvider>
       <Sidebar>

@@ -21,36 +21,36 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useToast } from '@/hooks/use-toast';
+import { useTransactions } from '@/context/transaction-context';
+import type { NewTransaction } from '@/lib/types';
+import { DialogClose } from './ui/dialog';
 
 const formSchema = z.object({
   type: z.enum(['Income', 'Expense']),
   amount: z.coerce.number().positive('Please enter a positive amount.'),
   category: z.string().min(1, 'Please select a category.'),
-  description: z.string().optional(),
+  description: z.string().min(1, 'Please enter a description'),
 });
 
 const incomeCategories = ['Salary', 'Freelance', 'Investment', 'Other'];
-const expenseCategories = ['Food', 'Rent', 'Travel', 'Utilities', 'Entertainment', 'Other'];
+const expenseCategories = ['Groceries', 'Transportation', 'Dining', 'Entertainment', 'Utilities', 'Shopping', 'Healthcare'];
 
 export function AddTransactionForm() {
-  const { toast } = useToast();
+  const { addTransaction } = useTransactions();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       type: 'Expense',
       amount: 0,
       category: '',
+      description: '',
     },
   });
 
   const transactionType = form.watch('type');
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    toast({
-      title: 'Transaction Added',
-      description: `${values.type} of ₹${values.amount} logged successfully. (Demo)`,
-    });
+  function onSubmit(values: NewTransaction) {
+    addTransaction(values);
     form.reset();
   }
 
@@ -83,9 +83,9 @@ export function AddTransactionForm() {
           name="amount"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Amount (₹)</FormLabel>
+              <FormLabel>Amount ($)</FormLabel>
               <FormControl>
-                <Input type="number" placeholder="e.g. 500" {...field} />
+                <Input type="number" placeholder="e.g. 50" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -118,7 +118,7 @@ export function AddTransactionForm() {
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Description (Optional)</FormLabel>
+              <FormLabel>Description</FormLabel>
               <FormControl>
                 <Input placeholder="e.g. Coffee meeting" {...field} />
               </FormControl>
@@ -126,9 +126,11 @@ export function AddTransactionForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">
-          Add Transaction
-        </Button>
+        <DialogClose asChild>
+          <Button type="submit" className="w-full">
+            Add Transaction
+          </Button>
+        </DialogClose>
       </form>
     </Form>
   );

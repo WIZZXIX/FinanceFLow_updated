@@ -6,3 +6,5 @@ export type Transaction = {
   type: 'Income' | 'Expense';
   category: string;
 };
+
+export type NewTransaction = Omit<Transaction, 'id' | 'date'>;

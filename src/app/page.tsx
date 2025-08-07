@@ -1,3 +1,5 @@
+'use client';
+
 import {
   ArrowDownCircle,
   ArrowRight,
@@ -44,87 +46,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useTransactions } from '@/context/transaction-context';
 import Link from 'next/link';
-
-const mockTransactions: Transaction[] = [
-  {
-    id: '1',
-    date: 'August 5th, 2025',
-    description: 'Grocery Store',
-    amount: 75.6,
-    type: 'Expense',
-    category: 'Groceries',
-  },
-  {
-    id: '2',
-    date: 'August 4th, 2025',
-    description: 'Monthly Train Pass',
-    amount: 120.0,
-    type: 'Expense',
-    category: 'Transportation',
-  },
-  {
-    id: '3',
-    date: 'August 3rd, 2025',
-    description: 'Dinner with friends',
-    amount: 54.2,
-    type: 'Expense',
-    category: 'Dining',
-  },
-  {
-    id: '4',
-    date: 'August 2nd, 2025',
-    description: 'Netflix Subscription',
-    amount: 15.99,
-    type: 'Expense',
-    category: 'Entertainment',
-  },
-  {
-    id: '5',
-    date: 'August 1st, 2025',
-    description: 'Electricity Bill',
-    amount: 95.5,
-    type: 'Expense',
-    category: 'Utilities',
-  },
-  {
-    id: '6',
-    date: 'August 6th, 2025',
-    description: 'Monthly Salary',
-    amount: 4500.0,
-    type: 'Income',
-    category: 'Salary',
-  },
-  {
-    id: '7',
-    date: 'July 22nd, 2025',
-    description: 'Salary',
-    amount: 4500.0,
-    type: 'Income',
-    category: 'Salary',
-  },
-  {
-    id: '8',
-    date: 'July 27th, 2025',
-    description: 'Freelance Project',
-    amount: 750.0,
-    type: 'Income',
-    category: 'Freelance',
-  },
-];
-
-const totalIncome = mockTransactions
-  .filter((t) => t.type === 'Income')
-  .reduce((acc, t) => acc + t.amount, 0);
-const totalExpenses = mockTransactions
-  .filter((t) => t.type === 'Expense')
-  .reduce((acc, t) => acc + t.amount, 0);
-const currentBalance = totalIncome - totalExpenses;
-
-const chartData = [
-  { type: 'Income', value: totalIncome, fill: 'hsl(var(--chart-1))' },
-  { type: 'Expenses', value: totalExpenses, fill: 'hsl(var(--chart-2))' },
-];
 
 const budgetData = [
     { category: 'Groceries', spent: 75.6, budget: 400, progress: 19 },
@@ -136,6 +59,21 @@ const budgetData = [
 
 
 export default function DashboardPage() {
+  const { transactions } = useTransactions();
+
+  const totalIncome = transactions
+    .filter((t) => t.type === 'Income')
+    .reduce((acc, t) => acc + t.amount, 0);
+  const totalExpenses = transactions
+    .filter((t) => t.type === 'Expense')
+    .reduce((acc, t) => acc + t.amount, 0);
+  const currentBalance = totalIncome - totalExpenses;
+
+  const chartData = [
+    { type: 'Income', value: totalIncome, fill: 'hsl(var(--chart-1))' },
+    { type: 'Expenses', value: totalExpenses, fill: 'hsl(var(--chart-2))' },
+  ];
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -298,7 +236,7 @@ export default function DashboardPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {mockTransactions
+                    {transactions
                       .filter((t) => t.type === 'Expense')
                       .map((transaction) => (
                         <TableRow key={transaction.id}>
@@ -328,7 +266,7 @@ export default function DashboardPage() {
                     <Button variant="ghost" size="sm" className="text-sm">See All <ArrowRight className="ml-2 h-4 w-4" /></Button>
                 </CardHeader>
                 <CardContent className="grid gap-4">
-                 {mockTransactions.filter(t => t.type === 'Income').slice(0, 3).map(transaction => (
+                 {transactions.filter(t => t.type === 'Income').slice(0, 3).map(transaction => (
                     <div className="grid grid-cols-3 items-center gap-4" key={transaction.id}>
                         <div className="col-span-2">
                             <p className="font-medium">{transaction.description}</p>
