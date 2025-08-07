@@ -43,7 +43,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 const incomeCategories = ['Salary', 'Freelance', 'Investment', 'Other'];
-const expenseCategories = ['Groceries', 'Transportation', 'Dining', 'Entertainment', 'Utilities', 'Shopping', 'Healthcare'];
+const expenseCategories = ['Groceries', 'Transportation', 'Dining', 'Entertainment', 'Utilities', 'Shopping', 'Healthcare', 'Travel', 'Education', 'Other'];
 
 type AddTransactionFormProps = {
   type?: 'Income' | 'Expense';

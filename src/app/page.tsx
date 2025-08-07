@@ -48,18 +48,13 @@ import {
 } from '@/components/ui/table';
 import { useTransactions } from '@/context/transaction-context';
 import Link from 'next/link';
-
-const budgetData = [
-    { category: 'Groceries', spent: 75.6, budget: 400, progress: 19 },
-    { category: 'Transportation', spent: 120, budget: 200, progress: 60 },
-    { category: 'Dining', spent: 54.2, budget: 150, progress: 36 },
-    { category: 'Entertainment', spent: 15.99, budget: 100, progress: 16 },
-    { category: 'Utilities', spent: 95.5, budget: 250, progress: 38 },
-]
+import { useBudget } from '@/context/budget-context';
+import { useMemo } from 'react';
 
 
 export default function DashboardPage() {
   const { transactions } = useTransactions();
+  const { budget } = useBudget();
 
   const totalIncome = transactions
     .filter((t) => t.type === 'Income')
@@ -73,6 +68,31 @@ export default function DashboardPage() {
     { type: 'Income', value: totalIncome, fill: 'hsl(var(--chart-1))' },
     { type: 'Expenses', value: totalExpenses, fill: 'hsl(var(--chart-2))' },
   ];
+
+  const budgetData = useMemo(() => {
+    const expenseByCategory: { [key: string]: number } = {};
+    transactions
+      .filter((t) => t.type === 'Expense')
+      .forEach((t) => {
+        if (expenseByCategory[t.category]) {
+          expenseByCategory[t.category] += t.amount;
+        } else {
+          expenseByCategory[t.category] = t.amount;
+        }
+      });
+    
+    return Object.keys(budget).map(category => {
+      const spent = expenseByCategory[category] || 0;
+      const budgetAmount = budget[category] || 0;
+      const progress = budgetAmount > 0 ? Math.min(Math.round((spent / budgetAmount) * 100), 100) : 0;
+      return {
+        category,
+        spent,
+        budget: budgetAmount,
+        progress,
+      }
+    }).filter(item => item.budget > 0);
+  }, [transactions, budget]);
 
   return (
     <SidebarProvider>
@@ -110,10 +130,12 @@ export default function DashboardPage() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <ClipboardList />
-                Budget
-              </SidebarMenuButton>
+              <Link href="/budget">
+                <SidebarMenuButton>
+                  <ClipboardList />
+                  Budget
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton>
@@ -265,7 +287,11 @@ export default function DashboardPage() {
              <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-base font-medium">Recent Income</CardTitle>
-                    <Button variant="ghost" size="sm" className="text-sm">See All <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                    <Button variant="ghost" size="sm" asChild>
+                      <Link href="/income">
+                        See All <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
                 </CardHeader>
                 <CardContent className="grid gap-4">
                  {transactions.filter(t => t.type === 'Income').slice(0, 3).map(transaction => (
