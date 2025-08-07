@@ -7,4 +7,4 @@ export type Transaction = {
   category: string;
 };
 
-export type NewTransaction = Omit<Transaction, 'id' | 'date'>;
+export type NewTransaction = Omit<Transaction, 'id'>;

@@ -102,10 +102,12 @@ export default function DashboardPage() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <ArrowUpCircle />
-                Income
-              </SidebarMenuButton>
+               <Link href="/income">
+                <SidebarMenuButton>
+                  <ArrowUpCircle />
+                  Income
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton>

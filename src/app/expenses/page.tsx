@@ -95,10 +95,12 @@ export default function ExpensesPage() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <ArrowUpCircle />
-                Income
-              </SidebarMenuButton>
+               <Link href="/income">
+                <SidebarMenuButton>
+                  <ArrowUpCircle />
+                  Income
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton>
@@ -165,9 +167,9 @@ export default function ExpensesPage() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                  <DialogTitle>Add Transaction</DialogTitle>
+                  <DialogTitle>Add Expense</DialogTitle>
                 </DialogHeader>
-                <AddTransactionForm />
+                <AddTransactionForm type="Expense" />
               </DialogContent>
             </Dialog>
           </div>
