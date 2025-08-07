@@ -1,5 +1,6 @@
 import {
   ArrowDownCircle,
+  ArrowRight,
   ArrowUpCircle,
   BarChart2,
   CandlestickChart,
@@ -11,13 +12,12 @@ import {
   LayoutDashboard,
   PiggyBank,
   Settings,
-  Wallet,
 } from 'lucide-react';
 import type { Transaction } from '@/lib/types';
-import { AddTransactionForm } from '@/components/add-transaction-form';
-import { FinancialSummary } from '@/components/financial-summary';
+import { FinancialOverviewChart } from '@/components/financial-overview-chart';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -25,8 +25,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import {
   Sidebar,
@@ -47,7 +45,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const mockTransactions: Transaction[] = [
   {
@@ -82,7 +79,7 @@ const mockTransactions: Transaction[] = [
     type: 'Expense',
     category: 'Entertainment',
   },
-   {
+  {
     id: '5',
     date: 'August 1st, 2025',
     description: 'Electricity Bill',
@@ -92,11 +89,27 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '6',
-    date: 'August 1st, 2025',
+    date: 'August 6th, 2025',
+    description: 'Monthly Salary',
+    amount: 4500.0,
+    type: 'Income',
+    category: 'Salary',
+  },
+  {
+    id: '7',
+    date: 'July 22nd, 2025',
     description: 'Salary',
     amount: 4500.0,
     type: 'Income',
     category: 'Salary',
+  },
+  {
+    id: '8',
+    date: 'July 27th, 2025',
+    description: 'Freelance Project',
+    amount: 750.0,
+    type: 'Income',
+    category: 'Freelance',
   },
 ];
 
@@ -108,156 +121,182 @@ const totalExpenses = mockTransactions
   .reduce((acc, t) => acc + t.amount, 0);
 const currentBalance = totalIncome - totalExpenses;
 
+const chartData = [
+  { type: 'Income', value: totalIncome, fill: 'hsl(var(--chart-1))' },
+  { type: 'Expenses', value: totalExpenses, fill: 'hsl(var(--chart-2))' },
+];
+
+const budgetData = [
+    { category: 'Groceries', spent: 75.6, budget: 400, progress: 19 },
+    { category: 'Transportation', spent: 120, budget: 200, progress: 60 },
+    { category: 'Dining', spent: 54.2, budget: 150, progress: 36 },
+    { category: 'Entertainment', spent: 15.99, budget: 100, progress: 16 },
+    { category: 'Utilities', spent: 95.5, budget: 250, progress: 38 },
+]
+
+
 export default function DashboardPage() {
   return (
     <SidebarProvider>
-        <Sidebar>
-          <SidebarHeader>
-            <div className="flex items-center gap-2">
-              <CircleDollarSign className="h-8 w-8 text-primary" />
-              <span className="text-lg font-semibold">FinanceFlow</span>
-            </div>
-          </SidebarHeader>
-          <SidebarContent>
+      <Sidebar>
+        <SidebarHeader>
+          <div className="flex items-center gap-2">
+            <CircleDollarSign className="h-8 w-8 text-primary" />
+            <span className="text-lg font-semibold">FinanceFlow</span>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton isActive>
+                <LayoutDashboard />
+                Dashboard
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <CreditCard />
+                Expenses
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <ArrowUpCircle />
+                Income
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <ClipboardList />
+                Budget
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <PiggyBank />
+                Savings
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <BarChart2 />
+                Analysis
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <CandlestickChart />
+                Scenarios
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <Download />
+                Export
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+        <SidebarFooter>
+          <div className="flex items-center justify-between gap-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton isActive>
-                  <LayoutDashboard />
-                  Dashboard
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
                 <SidebarMenuButton>
-                  <CreditCard />
-                  Expenses
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <ArrowUpCircle />
-                  Income
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <ClipboardList />
-                  Budget
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <PiggyBank />
-                  Savings
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <BarChart2 />
-                  Analysis
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <CandlestickChart />
-                  Scenarios
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <Download />
-                  Export
+                  <Settings />
+                  Settings
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
-          </SidebarContent>
-          <SidebarFooter>
-            <div className="flex items-center justify-between gap-2">
-               <SidebarMenu>
-                 <SidebarMenuItem>
-                    <SidebarMenuButton>
-                        <Settings />
-                        Settings
-                    </SidebarMenuButton>
-                 </SidebarMenuItem>
-               </SidebarMenu>
-              <ThemeToggle />
-            </div>
-          </SidebarFooter>
-        </Sidebar>
+            <ThemeToggle />
+          </div>
+        </SidebarFooter>
+      </Sidebar>
 
-        <SidebarInset>
-            <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3 p-4 md:p-8">
-              <Card>
+      <SidebarInset>
+        <div className="p-4 md:p-8">
+          <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Total Balance
+                </CardTitle>
+                <DollarSign className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">
+                  ${currentBalance.toLocaleString()}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Your balance this month
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Total Income
+                </CardTitle>
+                <ArrowUpCircle className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">
+                  ${totalIncome.toLocaleString()}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Income this month
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Total Expenses
+                </CardTitle>
+                <ArrowDownCircle className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">
+                  ${totalExpenses.toLocaleString()}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Expenses this month
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">
-                    Total Balance
-                  </CardTitle>
-                  <DollarSign className="h-4 w-4 text-muted-foreground" />
+                  <CardTitle className="text-sm font-medium">Financial Overview</CardTitle>
+                  <BarChart2 className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">
-                    ${currentBalance.toLocaleString()}
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Your balance this month
-                  </p>
+                  <FinancialOverviewChart data={chartData} />
                 </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">
-                    Total Income
-                  </CardTitle>
-                  <ArrowUpCircle className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">
-                    ${totalIncome.toLocaleString()}
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Income this month
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">
-                    Total Expenses
-                  </CardTitle>
-                  <ArrowDownCircle className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">
-                    ${totalExpenses.toLocaleString()}
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Expenses this month
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3 p-4 md:p-8 pt-0 md:pt-0">
-              <Card className="xl:col-span-2">
-                <CardHeader className="flex flex-row items-center">
-                  <div className="grid gap-2">
-                    <CardTitle>Recent Transactions</CardTitle>
-                    <CardDescription>
-                      A list of your recent expenses.
-                    </CardDescription>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Description</TableHead>
-                        <TableHead>Category</TableHead>
-                        <TableHead className="text-right">Amount</TableHead>
-                        <TableHead>Date</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {mockTransactions.filter(t => t.type === 'Expense').map((transaction) => (
+            </Card>
+          </div>
+          <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3 mt-8">
+            <Card className="xl:col-span-2">
+              <CardHeader className="flex flex-row items-center">
+                <div className="grid gap-2">
+                  <CardTitle>Recent Transactions</CardTitle>
+                  <CardDescription>
+                    A list of your recent expenses.
+                  </CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Description</TableHead>
+                      <TableHead>Category</TableHead>
+                      <TableHead className="text-right">Amount</TableHead>
+                      <TableHead>Date</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {mockTransactions
+                      .filter((t) => t.type === 'Expense')
+                      .map((transaction) => (
                         <TableRow key={transaction.id}>
                           <TableCell>
                             <div className="font-medium">
@@ -265,25 +304,63 @@ export default function DashboardPage() {
                             </div>
                           </TableCell>
                           <TableCell>
-                            <Badge variant="outline">{transaction.category}</Badge>
+                            <Badge variant="outline">
+                              {transaction.category}
+                            </Badge>
                           </TableCell>
-                          <TableCell
-                            className={`text-right font-medium`}
-                          >
+                          <TableCell className={`text-right font-medium`}>
                             ${transaction.amount.toLocaleString()}
                           </TableCell>
                           <TableCell>{transaction.date}</TableCell>
                         </TableRow>
                       ))}
-                    </TableBody>
-                  </Table>
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+             <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <CardTitle className="text-base font-medium">Recent Income</CardTitle>
+                    <Button variant="ghost" size="sm" className="text-sm">See All <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                </CardHeader>
+                <CardContent className="grid gap-4">
+                 {mockTransactions.filter(t => t.type === 'Income').slice(0, 3).map(transaction => (
+                    <div className="grid grid-cols-3 items-center gap-4" key={transaction.id}>
+                        <div className="col-span-2">
+                            <p className="font-medium">{transaction.description}</p>
+                            <p className="text-sm text-muted-foreground">{transaction.date}</p>
+                        </div>
+                        <p className="text-right font-medium text-green-500">+${transaction.amount.toLocaleString()}</p>
+                    </div>
+                 ))}
                 </CardContent>
-              </Card>
-               <div className="flex flex-col gap-4">
-                 {/* This will be the financial overview chart, to be added later */}
-               </div>
-            </div>
-        </SidebarInset>
+            </Card>
+          </div>
+           <Card className="mt-8">
+                <CardHeader>
+                    <CardTitle>Budget Status</CardTitle>
+                    <CardDescription>Your spending progress for each category this month.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                    {budgetData.map(item => (
+                        <div key={item.category} className="flex flex-col items-center gap-2">
+                            <div className="relative h-24 w-24">
+                                <svg className="h-full w-full" width="100" height="100" viewBox="0 0 100 100">
+                                    <circle className="text-gray-200 dark:text-gray-700" strokeWidth="10" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" />
+                                    <circle className="text-primary" strokeWidth="10" strokeDasharray="282.743338823" strokeDashoffset={282.743338823 - (item.progress / 100) * 282.743338823} strokeLinecap="round" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" />
+                                </svg>
+                                <span className="absolute inset-0 flex items-center justify-center text-xl font-bold">{item.progress}%</span>
+                            </div>
+                            <div className="text-center">
+                                <p className="font-medium">{item.category}</p>
+                                <p className="text-sm text-muted-foreground">${item.spent.toLocaleString()} / ${item.budget.toLocaleString()}</p>
+                            </div>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+        </div>
+      </SidebarInset>
     </SidebarProvider>
   );
 }
