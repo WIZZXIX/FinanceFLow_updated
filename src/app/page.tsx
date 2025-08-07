@@ -154,10 +154,12 @@ export default function DashboardPage() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <CandlestickChart />
-                Scenarios
-              </SidebarMenuButton>
+               <Link href="/scenarios">
+                <SidebarMenuButton>
+                  <CandlestickChart />
+                  Scenarios
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton>
