@@ -1,7 +1,16 @@
 import {
   ArrowDownCircle,
   ArrowUpCircle,
+  BarChart2,
+  CandlestickChart,
+  CircleDollarSign,
+  ClipboardList,
+  CreditCard,
   DollarSign,
+  Download,
+  LayoutDashboard,
+  PiggyBank,
+  Settings,
   Wallet,
 } from 'lucide-react';
 import type { Transaction } from '@/lib/types';
@@ -20,6 +29,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from '@/components/ui/sidebar';
+import {
   Table,
   TableBody,
   TableCell,
@@ -32,51 +51,51 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 const mockTransactions: Transaction[] = [
   {
     id: '1',
-    date: '2024-07-25',
-    description: 'Salary',
-    amount: 50000,
-    type: 'Income',
-    category: 'Salary',
+    date: 'August 5th, 2025',
+    description: 'Grocery Store',
+    amount: 75.6,
+    type: 'Expense',
+    category: 'Groceries',
   },
   {
     id: '2',
-    date: '2024-07-25',
-    description: 'Rent',
-    amount: 15000,
+    date: 'August 4th, 2025',
+    description: 'Monthly Train Pass',
+    amount: 120.0,
     type: 'Expense',
-    category: 'Rent',
+    category: 'Transportation',
   },
   {
     id: '3',
-    date: '2024-07-24',
-    description: 'Groceries',
-    amount: 3500,
+    date: 'August 3rd, 2025',
+    description: 'Dinner with friends',
+    amount: 54.2,
     type: 'Expense',
-    category: 'Food',
+    category: 'Dining',
   },
   {
     id: '4',
-    date: '2024-07-23',
-    description: 'Freelance Project',
-    amount: 8000,
-    type: 'Income',
-    category: 'Freelance',
-  },
-  {
-    id: '5',
-    date: '2024-07-22',
-    description: 'Dinner Out',
-    amount: 1200,
+    date: 'August 2nd, 2025',
+    description: 'Netflix Subscription',
+    amount: 15.99,
     type: 'Expense',
-    category: 'Food',
+    category: 'Entertainment',
+  },
+   {
+    id: '5',
+    date: 'August 1st, 2025',
+    description: 'Electricity Bill',
+    amount: 95.5,
+    type: 'Expense',
+    category: 'Utilities',
   },
   {
     id: '6',
-    date: '2024-07-21',
-    description: 'Utilities Bill',
-    amount: 2500,
-    type: 'Expense',
-    category: 'Utilities',
+    date: 'August 1st, 2025',
+    description: 'Salary',
+    amount: 4500.0,
+    type: 'Income',
+    category: 'Salary',
   },
 ];
 
@@ -90,160 +109,182 @@ const currentBalance = totalIncome - totalExpenses;
 
 export default function DashboardPage() {
   return (
-    <div className="flex min-h-screen w-full flex-col">
-      <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-10">
-        <nav className="flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6 w-full">
-          <a
-            href="#"
-            className="flex items-center gap-2 text-lg font-semibold md:text-base"
-          >
-            <DollarSign className="h-6 w-6 text-primary" />
-            <span className="font-headline">FinanceFlow Simplified</span>
-          </a>
-        </nav>
-        <div className="flex items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-          <ThemeToggle />
-        </div>
-      </header>
-      <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">
-                Current Balance
-              </CardTitle>
-              <Wallet className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                ₹{currentBalance.toLocaleString()}
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Your available funds
-              </p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Income</CardTitle>
-              <ArrowUpCircle className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                ₹{totalIncome.toLocaleString()}
-              </div>
-              <p className="text-xs text-muted-foreground">
-                This month's earnings
-              </p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">
-                Total Expenses
-              </CardTitle>
-              <ArrowDownCircle className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                ₹{totalExpenses.toLocaleString()}
-              </div>
-              <p className="text-xs text-muted-foreground">
-                This month's spending
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-        <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
-          <Card className="xl:col-span-2">
-            <CardHeader className="flex flex-row items-center">
-              <div className="grid gap-2">
-                <CardTitle>Recent Transactions</CardTitle>
-                <CardDescription>
-                  A list of your recent income and expenses.
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Description</TableHead>
-                    <TableHead>Category</TableHead>
-                    <TableHead className="text-right">Amount</TableHead>
-                    <TableHead>Date</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {mockTransactions.map((transaction) => (
-                    <TableRow key={transaction.id}>
-                      <TableCell>
-                        <div className="font-medium">{transaction.description}</div>
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="outline">{transaction.category}</Badge>
-                      </TableCell>
-                      <TableCell
-                        className={`text-right font-medium ${
-                          transaction.type === 'Income'
-                            ? 'text-green-500'
-                            : 'text-red-500'
-                        }`}
-                      >
-                        {transaction.type === 'Income' ? '+' : '-'}₹
-                        {transaction.amount.toLocaleString()}
-                      </TableCell>
-                      <TableCell>{transaction.date}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-          <div className="flex flex-col gap-4">
+    <SidebarProvider>
+      <div className="flex min-h-screen w-full flex-col lg:flex-row">
+        <Sidebar>
+          <SidebarHeader>
+            <div className="flex items-center gap-2">
+              <CircleDollarSign className="h-8 w-8 text-primary" />
+              <span className="text-lg font-semibold">FinanceFlow</span>
+            </div>
+          </SidebarHeader>
+          <SidebarContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive>
+                  <LayoutDashboard />
+                  Dashboard
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <CreditCard />
+                  Expenses
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <ArrowUpCircle />
+                  Income
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <ClipboardList />
+                  Budget
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <PiggyBank />
+                  Savings
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <BarChart2 />
+                  Analysis
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <CandlestickChart />
+                  Scenarios
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <Download />
+                  Export
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarContent>
+          <SidebarFooter>
+            <div className="flex items-center justify-between gap-2">
+               <SidebarMenu>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton>
+                        <Settings />
+                        Settings
+                    </SidebarMenuButton>
+                 </SidebarMenuItem>
+               </SidebarMenu>
+              <ThemeToggle />
+            </div>
+          </SidebarFooter>
+        </Sidebar>
+
+        <main className="flex-1 p-4 md:p-8">
+          <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
             <Card>
-              <CardHeader>
-                <CardTitle>Actions</CardTitle>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Total Balance
+                </CardTitle>
+                <DollarSign className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <Tabs defaultValue="add-transaction">
-                  <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="add-transaction">
-                      Add Transaction
-                    </TabsTrigger>
-                    <TabsTrigger value="ai-summary">AI Summary</TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="add-transaction">
-                    <AddTransactionForm />
-                  </TabsContent>
-                  <TabsContent value="ai-summary">
-                    <FinancialSummary
-                      initialIncome={totalIncome}
-                      initialExpenses={totalExpenses}
-                    />
-                  </TabsContent>
-                </Tabs>
+                <div className="text-2xl font-bold">
+                  ${currentBalance.toLocaleString()}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Your balance this month
+                </p>
               </CardContent>
             </Card>
             <Card>
-              <CardHeader>
-                <CardTitle>Monthly Budget</CardTitle>
-                <CardDescription>Set and track your monthly spending limit.</CardDescription>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Total Income
+                </CardTitle>
+                <ArrowUpCircle className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <div className="flex items-center gap-4">
-                  <Label htmlFor="budget" className="whitespace-nowrap">Set Budget</Label>
-                  <Input id="budget" type="number" defaultValue="50000" />
+              <CardContent>
+                <div className="text-2xl font-bold">
+                  ${totalIncome.toLocaleString()}
                 </div>
-                 <div>
-                    <Label className="text-sm text-muted-foreground">Spending Progress</Label>
-                    <Progress value={(totalExpenses / 50000) * 100} className="mt-2" />
-                 </div>
+                <p className="text-xs text-muted-foreground">
+                  Income this month
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Total Expenses
+                </CardTitle>
+                <ArrowDownCircle className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">
+                  ${totalExpenses.toLocaleString()}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Expenses this month
+                </p>
               </CardContent>
             </Card>
           </div>
-        </div>
-      </main>
-    </div>
+          <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3 mt-8">
+            <Card className="xl:col-span-2">
+              <CardHeader className="flex flex-row items-center">
+                <div className="grid gap-2">
+                  <CardTitle>Recent Transactions</CardTitle>
+                  <CardDescription>
+                    A list of your recent expenses.
+                  </CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Description</TableHead>
+                      <TableHead>Category</TableHead>
+                      <TableHead className="text-right">Amount</TableHead>
+                      <TableHead>Date</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {mockTransactions.filter(t => t.type === 'Expense').map((transaction) => (
+                      <TableRow key={transaction.id}>
+                        <TableCell>
+                          <div className="font-medium">
+                            {transaction.description}
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant="outline">{transaction.category}</Badge>
+                        </TableCell>
+                        <TableCell
+                          className={`text-right font-medium`}
+                        >
+                          ${transaction.amount.toLocaleString()}
+                        </TableCell>
+                        <TableCell>{transaction.date}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+             <div className="flex flex-col gap-4">
+               {/* This will be the financial overview chart, to be added later */}
+             </div>
+          </div>
+        </main>
+      </div>
+    </SidebarProvider>
   );
 }
