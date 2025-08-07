@@ -59,9 +59,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { useCurrency } from '@/context/currency-context';
 
 export default function SettingsPage() {
   const { toast } = useToast();
+  const { currency, setCurrency } = useCurrency();
 
   return (
     <SidebarProvider>
@@ -198,7 +200,7 @@ export default function SettingsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                 <Select defaultValue="USD">
+                 <Select value={currency.code} onValueChange={setCurrency}>
                     <SelectTrigger>
                         <SelectValue placeholder="Select Currency" />
                     </SelectTrigger>
@@ -207,6 +209,7 @@ export default function SettingsPage() {
                         <SelectItem value="EUR">EUR - Euro</SelectItem>
                         <SelectItem value="GBP">GBP - British Pound</SelectItem>
                         <SelectItem value="JPY">JPY - Japanese Yen</SelectItem>
+                        <SelectItem value="INR">INR - Indian Rupee</SelectItem>
                     </SelectContent>
                 </Select>
               </CardContent>

@@ -3,6 +3,7 @@
 import type { NewTransaction, Transaction } from '@/lib/types';
 import React, { createContext, useContext, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { useCurrency } from './currency-context';
 
 const initialTransactions: Transaction[] = [
   {
@@ -87,6 +88,7 @@ export function TransactionProvider({
   children: React.ReactNode;
 }) {
   const { toast } = useToast();
+  const { formatCurrency } = useCurrency();
   const [transactions, setTransactions] =
     useState<Transaction[]>(initialTransactions);
 
@@ -103,7 +105,7 @@ export function TransactionProvider({
     setTransactions((prev) => [newTransaction, ...prev].sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime()));
     toast({
         title: 'Transaction Added',
-        description: `${newTransaction.type} of $${newTransaction.amount} logged successfully.`,
+        description: `${newTransaction.type} of ${formatCurrency(newTransaction.amount)} logged successfully.`,
     });
   };
 

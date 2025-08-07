@@ -3,6 +3,7 @@
 import type { NewSavingsGoal, SavingsGoal } from '@/lib/types';
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { useCurrency } from './currency-context';
 
 type SavingsContextType = {
   savingsGoals: SavingsGoal[];
@@ -23,6 +24,7 @@ const initialGoals: SavingsGoal[] = [
 
 export function SavingsProvider({ children }: { children: ReactNode }) {
   const { toast } = useToast();
+  const { formatCurrency } = useCurrency();
   const [savingsGoals, setSavingsGoals] = useState<SavingsGoal[]>(initialGoals);
 
   const addSavingsGoal = (goal: NewSavingsGoal) => {
@@ -45,7 +47,7 @@ export function SavingsProvider({ children }: { children: ReactNode }) {
     );
      toast({
         title: 'Funds Added!',
-        description: `You added $${amount} to your goal.`,
+        description: `You added ${formatCurrency(amount)} to your goal.`,
     });
   };
 

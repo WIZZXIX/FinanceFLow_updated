@@ -29,6 +29,7 @@ import { DialogClose } from './ui/dialog';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Calendar } from './ui/calendar';
 import { cn } from '@/lib/utils';
+import { useCurrency } from '@/context/currency-context';
 
 const formSchema = z.object({
   type: z.enum(['Income', 'Expense']),
@@ -51,6 +52,7 @@ type AddTransactionFormProps = {
 
 export function AddTransactionForm({ type }: AddTransactionFormProps) {
   const { addTransaction } = useTransactions();
+  const { currency } = useCurrency();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -127,7 +129,7 @@ export function AddTransactionForm({ type }: AddTransactionFormProps) {
           name="amount"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Amount ($)</FormLabel>
+              <FormLabel>Amount ({currency.symbol})</FormLabel>
               <FormControl>
                 <Input type="number" placeholder="e.g. 50" {...field} />
               </FormControl>

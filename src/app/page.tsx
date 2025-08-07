@@ -51,11 +51,13 @@ import { useTransactions } from '@/context/transaction-context';
 import Link from 'next/link';
 import { useBudget } from '@/context/budget-context';
 import { useMemo } from 'react';
+import { useCurrency } from '@/context/currency-context';
 
 
 export default function DashboardPage() {
   const { transactions } = useTransactions();
   const { budget } = useBudget();
+  const { currency, formatCurrency } = useCurrency();
 
   const totalIncome = transactions
     .filter((t) => t.type === 'Income')
@@ -201,7 +203,7 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">
-                  ${currentBalance.toLocaleString()}
+                  {formatCurrency(currentBalance)}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Your balance this month
@@ -217,7 +219,7 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">
-                  ${totalIncome.toLocaleString()}
+                  {formatCurrency(totalIncome)}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Income this month
@@ -233,7 +235,7 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">
-                  ${totalExpenses.toLocaleString()}
+                  {formatCurrency(totalExpenses)}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Expenses this month
@@ -286,7 +288,7 @@ export default function DashboardPage() {
                             </Badge>
                           </TableCell>
                           <TableCell className={'text-right font-medium'}>
-                            ${transaction.amount.toLocaleString()}
+                            {formatCurrency(transaction.amount)}
                           </TableCell>
                           <TableCell>{transaction.date}</TableCell>
                         </TableRow>
@@ -311,7 +313,7 @@ export default function DashboardPage() {
                             <p className="font-medium">{transaction.description}</p>
                             <p className="text-sm text-muted-foreground">{transaction.date}</p>
                         </div>
-                        <p className="text-right font-medium text-green-500">+${transaction.amount.toLocaleString()}</p>
+                        <p className="text-right font-medium text-green-500">+{formatCurrency(transaction.amount)}</p>
                     </div>
                  ))}
                 </CardContent>
@@ -334,7 +336,7 @@ export default function DashboardPage() {
                             </div>
                             <div className="text-center">
                                 <p className="font-medium">{item.category}</p>
-                                <p className="text-sm text-muted-foreground">${item.spent.toLocaleString()} / ${item.budget.toLocaleString()}</p>
+                                <p className="text-sm text-muted-foreground">{formatCurrency(item.spent)} / {formatCurrency(item.budget)}</p>
                             </div>
                         </div>
                     ))}

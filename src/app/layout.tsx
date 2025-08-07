@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TransactionProvider } from '@/context/transaction-context';
 import { BudgetProvider } from '@/context/budget-context';
 import { SavingsProvider } from '@/context/savings-context';
+import { CurrencyProvider } from '@/context/currency-context';
 
 export const metadata: Metadata = {
   title: 'FinanceFlow Simplified',
@@ -23,13 +24,15 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <SavingsProvider>
-          <BudgetProvider>
-            <TransactionProvider>
-              {children}
-            </TransactionProvider>
-          </BudgetProvider>
-        </SavingsProvider>
+        <CurrencyProvider>
+          <SavingsProvider>
+            <BudgetProvider>
+              <TransactionProvider>
+                {children}
+              </TransactionProvider>
+            </BudgetProvider>
+          </SavingsProvider>
+        </CurrencyProvider>
         <Toaster />
       </body>
     </html>

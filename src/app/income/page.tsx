@@ -46,10 +46,12 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useTransactions } from '@/context/transaction-context';
 import type { Transaction } from '@/lib/types';
+import { useCurrency } from '@/context/currency-context';
 
 
 export default function IncomePage() {
   const { transactions } = useTransactions();
+  const { formatCurrency } = useCurrency();
 
   const incomeByMonth = useMemo(() => {
     const grouped: { [key: string]: Transaction[] } = {};
@@ -214,13 +216,13 @@ export default function IncomePage() {
                         <TableRow key={transaction.id}>
                           <TableCell className="font-medium">{transaction.description}</TableCell>
                           <TableCell>{transaction.date}</TableCell>
-                          <TableCell className="text-right text-green-500 font-medium">+${transaction.amount.toLocaleString()}</TableCell>
+                          <TableCell className="text-right text-green-500 font-medium">+{formatCurrency(transaction.amount)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
                   </Table>
                   <div className="text-right font-bold mt-4">
-                    Monthly Total: +${monthTotals[month].toLocaleString()}
+                    Monthly Total: +{formatCurrency(monthTotals[month])}
                   </div>
                 </CardContent>
               </Card>

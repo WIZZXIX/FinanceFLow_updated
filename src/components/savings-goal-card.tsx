@@ -22,11 +22,13 @@ import { useToast } from '@/hooks/use-toast';
 import { useTransactions } from '@/context/transaction-context';
 import { getSavingsAdvice } from '@/lib/actions';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
+import { useCurrency } from '@/context/currency-context';
 
 export function SavingsGoalCard({ goal }: { goal: SavingsGoal }) {
   const { addFunds, removeSavingsGoal } = useSavings();
   const { transactions } = useTransactions();
   const { toast } = useToast();
+  const { currency, formatCurrency } = useCurrency();
   const [amountToAdd, setAmountToAdd] = useState(0);
   const [advice, setAdvice] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -73,14 +75,14 @@ export function SavingsGoalCard({ goal }: { goal: SavingsGoal }) {
             <MinusCircle className="h-5 w-5 text-destructive" />
           </Button>
         </div>
-        <p className="text-sm text-muted-foreground">Target: ${goal.target.toLocaleString()}</p>
+        <p className="text-sm text-muted-foreground">Target: {formatCurrency(goal.target)}</p>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
           <div>
             <div className="flex justify-between items-center mb-1">
                 <span className="text-sm font-medium">Progress</span>
-                <span className="text-sm font-medium text-muted-foreground">${goal.current.toLocaleString()}</span>
+                <span className="text-sm font-medium text-muted-foreground">{formatCurrency(goal.current)}</span>
             </div>
             <Progress value={progress} />
             <div className="flex justify-between items-center mt-1">
@@ -100,7 +102,7 @@ export function SavingsGoalCard({ goal }: { goal: SavingsGoal }) {
                   <DialogTitle>Add Funds to {goal.name}</DialogTitle>
                 </DialogHeader>
                 <div className="py-4">
-                  <Label htmlFor="amount">Amount ($)</Label>
+                  <Label htmlFor="amount">Amount ({currency.symbol})</Label>
                   <Input
                     id="amount"
                     type="number"

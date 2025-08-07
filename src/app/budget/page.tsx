@@ -38,6 +38,7 @@ import { useBudget } from '@/context/budget-context';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { useCurrency } from '@/context/currency-context';
 
 const expenseCategories = [
   'Groceries',
@@ -55,6 +56,7 @@ const expenseCategories = [
 export default function BudgetPage() {
   const { budget, setBudgetForCategory } = useBudget();
   const { toast } = useToast();
+  const { currency } = useCurrency();
 
   const handleSave = () => {
     // In a real app, you would persist this data
@@ -180,7 +182,7 @@ export default function BudgetPage() {
                   <div key={category} className="space-y-2">
                     <Label htmlFor={`budget-${category}`}>{category}</Label>
                     <div className="flex items-center gap-2">
-                      <span className="text-muted-foreground">$</span>
+                      <span className="text-muted-foreground">{currency.symbol}</span>
                       <Input
                         id={`budget-${category}`}
                         type="number"
