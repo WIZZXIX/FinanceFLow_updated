@@ -33,6 +33,7 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
+  SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -185,105 +186,107 @@ export default function DashboardPage() {
           </SidebarFooter>
         </Sidebar>
 
-        <main className="flex-1 p-4 md:p-8">
-          <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  Total Balance
-                </CardTitle>
-                <DollarSign className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">
-                  ${currentBalance.toLocaleString()}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Your balance this month
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  Total Income
-                </CardTitle>
-                <ArrowUpCircle className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">
-                  ${totalIncome.toLocaleString()}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Income this month
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  Total Expenses
-                </CardTitle>
-                <ArrowDownCircle className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">
-                  ${totalExpenses.toLocaleString()}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Expenses this month
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-          <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3 mt-8">
-            <Card className="xl:col-span-2">
-              <CardHeader className="flex flex-row items-center">
-                <div className="grid gap-2">
-                  <CardTitle>Recent Transactions</CardTitle>
-                  <CardDescription>
-                    A list of your recent expenses.
-                  </CardDescription>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Description</TableHead>
-                      <TableHead>Category</TableHead>
-                      <TableHead className="text-right">Amount</TableHead>
-                      <TableHead>Date</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {mockTransactions.filter(t => t.type === 'Expense').map((transaction) => (
-                      <TableRow key={transaction.id}>
-                        <TableCell>
-                          <div className="font-medium">
-                            {transaction.description}
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline">{transaction.category}</Badge>
-                        </TableCell>
-                        <TableCell
-                          className={`text-right font-medium`}
-                        >
-                          ${transaction.amount.toLocaleString()}
-                        </TableCell>
-                        <TableCell>{transaction.date}</TableCell>
+        <SidebarInset>
+          <main className="flex-1 p-4 md:p-8">
+            <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">
+                    Total Balance
+                  </CardTitle>
+                  <DollarSign className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">
+                    ${currentBalance.toLocaleString()}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Your balance this month
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">
+                    Total Income
+                  </CardTitle>
+                  <ArrowUpCircle className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">
+                    ${totalIncome.toLocaleString()}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Income this month
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">
+                    Total Expenses
+                  </CardTitle>
+                  <ArrowDownCircle className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">
+                    ${totalExpenses.toLocaleString()}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Expenses this month
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+            <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3 mt-8">
+              <Card className="xl:col-span-2">
+                <CardHeader className="flex flex-row items-center">
+                  <div className="grid gap-2">
+                    <CardTitle>Recent Transactions</CardTitle>
+                    <CardDescription>
+                      A list of your recent expenses.
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Description</TableHead>
+                        <TableHead>Category</TableHead>
+                        <TableHead className="text-right">Amount</TableHead>
+                        <TableHead>Date</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
-             <div className="flex flex-col gap-4">
-               {/* This will be the financial overview chart, to be added later */}
-             </div>
-          </div>
-        </main>
+                    </TableHeader>
+                    <TableBody>
+                      {mockTransactions.filter(t => t.type === 'Expense').map((transaction) => (
+                        <TableRow key={transaction.id}>
+                          <TableCell>
+                            <div className="font-medium">
+                              {transaction.description}
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <Badge variant="outline">{transaction.category}</Badge>
+                          </TableCell>
+                          <TableCell
+                            className={`text-right font-medium`}
+                          >
+                            ${transaction.amount.toLocaleString()}
+                          </TableCell>
+                          <TableCell>{transaction.date}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
+               <div className="flex flex-col gap-4">
+                 {/* This will be the financial overview chart, to be added later */}
+               </div>
+            </div>
+          </main>
+        </SidebarInset>
       </div>
     </SidebarProvider>
   );
