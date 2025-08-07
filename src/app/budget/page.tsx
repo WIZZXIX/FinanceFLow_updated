@@ -115,10 +115,12 @@ export default function BudgetPage() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <BarChart2 />
-                Analysis
-              </SidebarMenuButton>
+              <Link href="/analysis">
+                <SidebarMenuButton>
+                  <BarChart2 />
+                  Analysis
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton>
