@@ -5,14 +5,15 @@ import React, { createContext, useContext, useState, ReactNode, useMemo } from '
 type Currency = {
   code: string;
   symbol: string;
+  locale: string;
 };
 
 const currencies: { [key: string]: Currency } = {
-  INR: { code: 'INR', symbol: '₹' },
-  USD: { code: 'USD', symbol: '$' },
-  EUR: { code: 'EUR', symbol: '€' },
-  GBP: { code: 'GBP', symbol: '£' },
-  JPY: { code: 'JPY', symbol: '¥' },
+  USD: { code: 'USD', symbol: '$', locale: 'en-US' },
+  EUR: { code: 'EUR', symbol: '€', locale: 'de-DE' },
+  GBP: { code: 'GBP', symbol: '£', locale: 'en-GB' },
+  JPY: { code: 'JPY', symbol: '¥', locale: 'ja-JP' },
+  INR: { code: 'INR', symbol: '₹', locale: 'en-IN' },
 };
 
 type CurrencyContextType = {
@@ -35,7 +36,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const currency = useMemo(() => currencies[currencyCode], [currencyCode]);
 
   const formatCurrency = (amount: number, options: Intl.NumberFormatOptions = {}) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat(currency.locale, {
       style: 'currency',
       currency: currency.code,
       ...options,

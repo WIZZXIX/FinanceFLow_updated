@@ -52,6 +52,7 @@ import Link from 'next/link';
 import { useBudget } from '@/context/budget-context';
 import { useMemo } from 'react';
 import { useCurrency } from '@/context/currency-context';
+import { format } from 'date-fns';
 
 
 export default function DashboardPage() {
@@ -96,6 +97,10 @@ export default function DashboardPage() {
       }
     }).filter(item => item.budget > 0);
   }, [transactions, budget]);
+
+  const formatDate = (dateString: string) => {
+    return format(new Date(dateString), 'PPP');
+  };
 
   return (
     <SidebarProvider>
@@ -290,7 +295,7 @@ export default function DashboardPage() {
                           <TableCell className={'text-right font-medium'}>
                             {formatCurrency(transaction.amount)}
                           </TableCell>
-                          <TableCell>{transaction.date}</TableCell>
+                          <TableCell>{formatDate(transaction.date)}</TableCell>
                         </TableRow>
                       ))}
                   </TableBody>
@@ -311,7 +316,7 @@ export default function DashboardPage() {
                     <div className="grid grid-cols-3 items-center gap-4" key={transaction.id}>
                         <div className="col-span-2">
                             <p className="font-medium">{transaction.description}</p>
-                            <p className="text-sm text-muted-foreground">{transaction.date}</p>
+                            <p className="text-sm text-muted-foreground">{formatDate(transaction.date)}</p>
                         </div>
                         <p className="text-right font-medium text-green-500">+{formatCurrency(transaction.amount)}</p>
                     </div>

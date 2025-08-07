@@ -4,11 +4,12 @@ import type { NewTransaction, Transaction } from '@/lib/types';
 import React, { createContext, useContext, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { useCurrency } from './currency-context';
+import { format } from 'date-fns';
 
 const initialTransactions: Transaction[] = [
   {
     id: '1',
-    date: 'August 5, 2025',
+    date: '2025-08-05',
     description: 'Grocery Store',
     amount: 75.6,
     type: 'Expense',
@@ -16,7 +17,7 @@ const initialTransactions: Transaction[] = [
   },
   {
     id: '2',
-    date: 'August 4, 2025',
+    date: '2025-08-04',
     description: 'Monthly Train Pass',
     amount: 120.0,
     type: 'Expense',
@@ -24,7 +25,7 @@ const initialTransactions: Transaction[] = [
   },
   {
     id: '3',
-    date: 'August 3, 2025',
+    date: '2025-08-03',
     description: 'Dinner with friends',
     amount: 54.2,
     type: 'Expense',
@@ -32,7 +33,7 @@ const initialTransactions: Transaction[] = [
   },
   {
     id: '4',
-    date: 'August 2, 2025',
+    date: '2025-08-02',
     description: 'Netflix Subscription',
     amount: 15.99,
     type: 'Expense',
@@ -40,7 +41,7 @@ const initialTransactions: Transaction[] = [
   },
   {
     id: '5',
-    date: 'August 1, 2025',
+    date: '2025-08-01',
     description: 'Electricity Bill',
     amount: 95.5,
     type: 'Expense',
@@ -48,7 +49,7 @@ const initialTransactions: Transaction[] = [
   },
   {
     id: '6',
-    date: 'August 6, 2025',
+    date: '2025-08-06',
     description: 'Monthly Salary',
     amount: 4500.0,
     type: 'Income',
@@ -56,7 +57,7 @@ const initialTransactions: Transaction[] = [
   },
   {
     id: '7',
-    date: 'July 22, 2025',
+    date: '2025-07-22',
     description: 'Salary',
     amount: 4500.0,
     type: 'Income',
@@ -64,7 +65,7 @@ const initialTransactions: Transaction[] = [
   },
   {
     id: '8',
-    date: 'July 27, 2025',
+    date: '2025-07-27',
     description: 'Freelance Project',
     amount: 750.0,
     type: 'Income',
@@ -96,11 +97,7 @@ export function TransactionProvider({
     const newTransaction: Transaction = {
       ...transaction,
       id: (transactions.length + 1).toString(),
-      date: transaction.date || new Date().toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      }),
+      date: transaction.date || format(new Date(), 'yyyy-MM-dd'),
     };
     setTransactions((prev) => [newTransaction, ...prev].sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime()));
     toast({

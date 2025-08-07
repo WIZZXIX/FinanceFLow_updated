@@ -38,6 +38,7 @@ import { useTransactions } from '@/context/transaction-context';
 import { useMemo } from 'react';
 import type { Transaction } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
+import { format } from 'date-fns';
 
 function convertToCSV(data: Transaction[]) {
   if (data.length === 0) {
@@ -45,7 +46,7 @@ function convertToCSV(data: Transaction[]) {
   }
   const headers = 'ID,Description,Amount,Category,Date';
   const rows = data.map(
-    (t) => `${t.id},"${t.description}",${t.amount},${t.category},${t.date}`
+    (t) => `${t.id},"${t.description}",${t.amount},${t.category},${format(new Date(t.date), 'yyyy-MM-dd')}`
   );
   return [headers, ...rows].join('\n');
 }

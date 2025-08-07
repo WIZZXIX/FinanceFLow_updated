@@ -69,11 +69,7 @@ export function AddTransactionForm({ type }: AddTransactionFormProps) {
   function onSubmit(values: Omit<FormValues, 'date'> & { date: Date }) {
     const newTransaction: NewTransaction = {
       ...values,
-      date: values.date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      }),
+      date: format(values.date, 'yyyy-MM-dd'),
     };
     addTransaction(newTransaction);
     form.reset({

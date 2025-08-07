@@ -47,6 +47,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useTransactions } from '@/context/transaction-context';
 import type { Transaction } from '@/lib/types';
 import { useCurrency } from '@/context/currency-context';
+import { format } from 'date-fns';
 
 
 export default function IncomePage() {
@@ -58,7 +59,7 @@ export default function IncomePage() {
     transactions
       .filter((t) => t.type === 'Income')
       .forEach((t) => {
-        const month = new Date(t.date).toLocaleString('default', { month: 'long', year: 'numeric' });
+        const month = format(new Date(t.date), 'MMMM yyyy');
         if (!grouped[month]) {
           grouped[month] = [];
         }
@@ -75,6 +76,9 @@ export default function IncomePage() {
     return totals;
   }, [incomeByMonth]);
 
+  const formatDate = (dateString: string) => {
+    return format(new Date(dateString), 'PPP');
+  };
 
   return (
     <SidebarProvider>
@@ -196,7 +200,7 @@ export default function IncomePage() {
             </Dialog>
           </div>
           <div className="mt-8 space-y-8">
-            {Object.keys(incomeByMonth).map(month => (
+            {Object.keys(incomeByMonth).sort((a, b) => new Date(b).getTime() - new Date(a).getTime()).map(month => (
               <Card key={month}>
                 <CardHeader>
                   <CardTitle>{month}</CardTitle>
@@ -215,7 +219,7 @@ export default function IncomePage() {
                       {incomeByMonth[month].map(transaction => (
                         <TableRow key={transaction.id}>
                           <TableCell className="font-medium">{transaction.description}</TableCell>
-                          <TableCell>{transaction.date}</TableCell>
+                          <TableCell>{formatDate(transaction.date)}</TableCell>
                           <TableCell className="text-right text-green-500 font-medium">+{formatCurrency(transaction.amount)}</TableCell>
                         </TableRow>
                       ))}
