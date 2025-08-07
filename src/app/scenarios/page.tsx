@@ -1,3 +1,4 @@
+
 'use client';
 import {
   AlertTriangle,
@@ -169,10 +170,12 @@ export default function ScenariosPage() {
           <div className="flex items-center justify-between gap-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <Settings />
-                  Settings
-                </SidebarMenuButton>
+                <Link href="/settings">
+                    <SidebarMenuButton>
+                    <Settings />
+                    Settings
+                    </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
             </SidebarMenu>
             <ThemeToggle />

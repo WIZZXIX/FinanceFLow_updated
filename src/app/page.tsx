@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -175,10 +176,12 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between gap-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <Settings />
-                  Settings
-                </SidebarMenuButton>
+                <Link href="/settings">
+                    <SidebarMenuButton>
+                    <Settings />
+                    Settings
+                    </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
             </SidebarMenu>
             <ThemeToggle />
@@ -282,7 +285,7 @@ export default function DashboardPage() {
                               {transaction.category}
                             </Badge>
                           </TableCell>
-                          <TableCell className={`text-right font-medium`}>
+                          <TableCell className={'text-right font-medium'}>
                             ${transaction.amount.toLocaleString()}
                           </TableCell>
                           <TableCell>{transaction.date}</TableCell>

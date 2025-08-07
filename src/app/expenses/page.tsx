@@ -1,3 +1,4 @@
+
 'use client';
 import {
   ArrowUpCircle,
@@ -148,10 +149,12 @@ export default function ExpensesPage() {
           <div className="flex items-center justify-between gap-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <Settings />
-                  Settings
-                </SidebarMenuButton>
+                <Link href="/settings">
+                    <SidebarMenuButton>
+                    <Settings />
+                    Settings
+                    </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
             </SidebarMenu>
             <ThemeToggle />
