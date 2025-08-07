@@ -25,7 +25,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
 import {
   Sidebar,
   SidebarContent,
@@ -45,6 +44,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import Link from 'next/link';
 
 const mockTransactions: Transaction[] = [
   {
@@ -148,16 +148,20 @@ export default function DashboardPage() {
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton isActive>
-                <LayoutDashboard />
-                Dashboard
-              </SidebarMenuButton>
+             <Link href="/">
+                <SidebarMenuButton isActive>
+                  <LayoutDashboard />
+                  Dashboard
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <CreditCard />
-                Expenses
-              </SidebarMenuButton>
+              <Link href="/expenses">
+                <SidebarMenuButton>
+                  <CreditCard />
+                  Expenses
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton>

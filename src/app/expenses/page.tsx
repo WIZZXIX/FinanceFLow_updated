@@ -1,0 +1,160 @@
+
+'use client';
+import {
+  ArrowUpCircle,
+  BarChart2,
+  CandlestickChart,
+  CircleDollarSign,
+  ClipboardList,
+  CreditCard,
+  Download,
+  LayoutDashboard,
+  PiggyBank,
+  PlusCircle,
+  Settings,
+} from 'lucide-react';
+import Link from 'next/link';
+import { ExpenseBreakdownChart } from '@/components/expense-breakdown-chart';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from '@/components/ui/sidebar';
+
+
+const expenseData = [
+  { name: 'Groceries', value: 80 },
+  { name: 'Transportation', value: 125 },
+  { name: 'Dining', value: 60 },
+  { name: 'Entertainment', value: 20 },
+  { name: 'Utilities', value: 95 },
+  { name: 'Shopping', value: 25 },
+  { name: 'Healthcare', value: 22 },
+];
+
+export default function ExpensesPage() {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <div className="flex items-center gap-2">
+            <CircleDollarSign className="h-8 w-8 text-primary" />
+            <span className="text-lg font-semibold">FinanceFlow</span>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <Link href="/">
+                <SidebarMenuButton>
+                  <LayoutDashboard />
+                  Dashboard
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <Link href="/expenses">
+                <SidebarMenuButton isActive>
+                  <CreditCard />
+                  Expenses
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <ArrowUpCircle />
+                Income
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <ClipboardList />
+                Budget
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <PiggyBank />
+                Savings
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <BarChart2 />
+                Analysis
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <CandlestickChart />
+                Scenarios
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton>
+                <Download />
+                Export
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+        <SidebarFooter>
+          <div className="flex items-center justify-between gap-2">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <Settings />
+                  Settings
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+            <ThemeToggle />
+          </div>
+        </SidebarFooter>
+      </Sidebar>
+
+      <SidebarInset>
+        <div className="p-4 md:p-8">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold">Expenses</h1>
+              <p className="text-muted-foreground">
+                Track and manage your monthly spending.
+              </p>
+            </div>
+            <Button>
+              <PlusCircle className="mr-2" />
+              Add Expense
+            </Button>
+          </div>
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle>Expense Breakdown</CardTitle>
+              <CardDescription>
+                Showing total expenses by category for this month.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ExpenseBreakdownChart data={expenseData} />
+            </CardContent>
+          </Card>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
