@@ -8,3 +8,13 @@ export type Transaction = {
 };
 
 export type NewTransaction = Omit<Transaction, 'id'>;
+
+export type SavingsGoal = {
+    id: string;
+    name: string;
+    target: number;
+    current: number;
+    deadline: string;
+};
+
+export type NewSavingsGoal = Omit<SavingsGoal, 'id'>;

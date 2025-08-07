@@ -111,10 +111,12 @@ export default function ExpensesPage() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <PiggyBank />
-                Savings
-              </SidebarMenuButton>
+              <Link href="/savings">
+                <SidebarMenuButton>
+                  <PiggyBank />
+                  Savings
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton>
