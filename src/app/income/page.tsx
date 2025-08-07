@@ -109,10 +109,12 @@ export default function IncomePage() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <ClipboardList />
-                Budget
-              </SidebarMenuButton>
+              <Link href="/budget">
+                <SidebarMenuButton>
+                  <ClipboardList />
+                  Budget
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton>
