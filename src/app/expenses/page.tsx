@@ -135,10 +135,12 @@ export default function ExpensesPage() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <Download />
-                Export
-              </SidebarMenuButton>
+              <Link href="/export">
+                <SidebarMenuButton>
+                  <Download />
+                  Export
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
