@@ -14,6 +14,7 @@ import {
   Settings,
 } from 'lucide-react';
 import Link from 'next/link';
+import { AddTransactionForm } from '@/components/add-transaction-form';
 import { ExpenseBreakdownChart } from '@/components/expense-breakdown-chart';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,13 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import {
   Sidebar,
   SidebarContent,
@@ -137,10 +145,20 @@ export default function ExpensesPage() {
                 Track and manage your monthly spending.
               </p>
             </div>
-            <Button>
-              <PlusCircle className="mr-2" />
-              Add Expense
-            </Button>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button>
+                  <PlusCircle className="mr-2" />
+                  Add Expense
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Add Transaction</DialogTitle>
+                </DialogHeader>
+                <AddTransactionForm />
+              </DialogContent>
+            </Dialog>
           </div>
           <Card className="mt-8">
             <CardHeader>
