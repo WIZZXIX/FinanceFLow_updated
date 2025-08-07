@@ -111,7 +111,6 @@ const currentBalance = totalIncome - totalExpenses;
 export default function DashboardPage() {
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full flex-col lg:flex-row">
         <Sidebar>
           <SidebarHeader>
             <div className="flex items-center gap-2">
@@ -187,8 +186,7 @@ export default function DashboardPage() {
         </Sidebar>
 
         <SidebarInset>
-          <main className="flex-1 p-4 md:p-8">
-            <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3 p-4 md:p-8">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">
@@ -238,7 +236,7 @@ export default function DashboardPage() {
                 </CardContent>
               </Card>
             </div>
-            <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3 mt-8">
+            <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3 p-4 md:p-8 pt-0 md:pt-0">
               <Card className="xl:col-span-2">
                 <CardHeader className="flex flex-row items-center">
                   <div className="grid gap-2">
@@ -285,9 +283,7 @@ export default function DashboardPage() {
                  {/* This will be the financial overview chart, to be added later */}
                </div>
             </div>
-          </main>
         </SidebarInset>
-      </div>
     </SidebarProvider>
   );
 }
